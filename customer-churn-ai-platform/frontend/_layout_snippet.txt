@@ -1,0 +1,4 @@
+This is a helper snippet file (not used by the app).
+Pages share:
+- /assets/styles.css
+- /assets/site.js

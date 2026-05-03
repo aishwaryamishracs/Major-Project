@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Algorithm Comparison • Churn Studio</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  </head>
+  <body data-page="comparison">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h2>Churn Studio</h2>
+        <p class="muted">Shopkeeper AI Advisor</p>
+        <nav>
+          <a href="/dashboard">Dashboard</a>
+          <a href="/prediction">Prediction</a>
+          <a href="/future">Future Prediction</a>
+          <a href="/comparison">Algorithm Comparison</a>
+        </nav>
+        <div class="api-status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="api-status-text">Checking API...</span>
+        </div>
+        <button id="logout-btn" class="ghost-btn" type="button">Logout</button>
+      </aside>
+
+      <main class="main">
+        <header class="hero">
+          <h1>Algorithm Comparison</h1>
+          <p>Compare XGBoost vs baseline algorithms on ROC-AUC, PR-AUC, and F1.</p>
+        </header>
+
+        <section class="card">
+          <div id="comparison-chart" class="chart"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/site.js"></script>
+  </body>
+</html>
+

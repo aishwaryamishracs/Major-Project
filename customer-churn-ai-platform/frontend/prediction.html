@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediction • Churn Studio</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  </head>
+  <body data-page="prediction">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h2>Churn Studio</h2>
+        <p class="muted">Shopkeeper AI Advisor</p>
+        <nav>
+          <a href="/dashboard">Dashboard</a>
+          <a href="/prediction">Prediction</a>
+          <a href="/future">Future Prediction</a>
+          <a href="/comparison">Algorithm Comparison</a>
+        </nav>
+        <div class="api-status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="api-status-text">Checking API...</span>
+        </div>
+        <button id="logout-btn" class="ghost-btn" type="button">Logout</button>
+      </aside>
+
+      <main class="main">
+        <header class="hero">
+          <h1>Customer Prediction</h1>
+          <p>Single-customer churn + explanation + 4-month probability.</p>
+        </header>
+
+        <section class="grid-two">
+          <article class="card">
+            <div class="card-head">
+              <h2>Input</h2>
+              <p>Fill customer details and run churn scoring.</p>
+            </div>
+            <form id="predict-form"></form>
+            <button id="predict-btn" class="primary-btn" type="button">Run Prediction</button>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Result</h2>
+              <p>Churn probability + 4-month forecast chart.</p>
+            </div>
+            <div id="single-result" class="result"></div>
+            <div id="chart-forecast-single" class="chart"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/site.js"></script>
+  </body>
+</html>
+

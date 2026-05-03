@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Churn Intelligence Studio</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h2>Churn Studio</h2>
+        <p class="muted">AI-powered retention intelligence</p>
+        <nav>
+          <a href="#home-section">Home</a>
+          <a href="#features-section">Features</a>
+          <a href="#predict-section">Single Prediction</a>
+          <a href="#bulk-section">Bulk CSV</a>
+          <a href="#dashboard-section">Dashboard</a>
+          <a href="#insights-section">Insights</a>
+        </nav>
+        <div class="api-status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="api-status-text">Checking API...</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="hero" id="home-section">
+          <h1>Customer Churn Intelligence Studio</h1>
+          <p>
+            Predict churn probability, understand root causes, and execute targeted retention actions.
+          </p>
+          <div class="hero-actions">
+            <a href="#predict-section" class="primary-btn">Start Prediction</a>
+            <a href="#dashboard-section" class="ghost-btn">View Dashboard</a>
+          </div>
+        </header>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <h3>Model</h3>
+            <p id="model-name">XGBoost (Calibrated)</p>
+          </div>
+          <div class="stat-card">
+            <h3>Best ROC-AUC</h3>
+            <p id="top-roc">-</p>
+          </div>
+          <div class="stat-card">
+            <h3>Best F1</h3>
+            <p id="top-f1">-</p>
+          </div>
+        </section>
+
+        <section class="card" id="features-section">
+          <div class="card-head">
+            <h2>Platform Features</h2>
+            <p>Everything needed for production-ready churn intelligence.</p>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-item">
+              <h3>Explainable AI</h3>
+              <p>Customer-level churn reasons via SHAP contribution signals.</p>
+            </div>
+            <div class="feature-item">
+              <h3>Risk Segmentation</h3>
+              <p>Automatic Low / Medium / High classification for prioritization.</p>
+            </div>
+            <div class="feature-item">
+              <h3>Bulk Scoring</h3>
+              <p>Upload large customer cohorts and score churn in one pass.</p>
+            </div>
+            <div class="feature-item">
+              <h3>Benchmarking</h3>
+              <p>Compare XGBoost against alternative baseline models.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-two" id="predict-section">
+          <article class="card">
+            <div class="card-head">
+              <h2>Single Customer Prediction</h2>
+              <p>Enter customer profile to get churn likelihood and explanation.</p>
+            </div>
+            <form id="predict-form"></form>
+            <button id="predict-btn" class="primary-btn" type="button">Run Prediction</button>
+            <div id="single-result" class="result"></div>
+            <div id="chart-forecast-single" class="chart"></div>
+          </article>
+
+          <article class="card" id="bulk-section">
+            <div class="card-head">
+              <h2>Bulk CSV Prediction</h2>
+              <p>Upload a CSV file and score many customers at once.</p>
+            </div>
+            <label for="bulk-file" class="input-label">Upload file</label>
+            <input type="file" id="bulk-file" accept=".csv" />
+            <div class="hero-actions">
+              <button id="bulk-btn" class="primary-btn" type="button">Upload & Predict</button>
+              <button id="bulk-report-btn" class="ghost-btn" type="button">Download Scored Report</button>
+            </div>
+            <div id="bulk-result" class="result"></div>
+            <div id="chart-forecast-bulk" class="chart"></div>
+            <div class="table-wrap">
+              <table id="bulk-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Prediction</th>
+                    <th>Probability</th>
+                    <th>Risk</th>
+                  </tr>
+                </thead>
+                <tbody id="bulk-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="card" id="dashboard-section">
+          <div class="card-head">
+            <h2>Interactive Dashboard</h2>
+            <p>Behavioral trends, contract churn distribution, and benchmark performance.</p>
+          </div>
+          <div class="dashboard-grid">
+            <div id="chart-churn" class="chart"></div>
+            <div id="chart-contract" class="chart"></div>
+            <div id="chart-tenure" class="chart"></div>
+            <div id="chart-benchmark" class="chart"></div>
+          </div>
+        </section>
+
+        <section class="card" id="insights-section">
+          <div class="card-head">
+            <h2>Operational Insights</h2>
+            <p>Recent high-risk predictions and suggested intervention queue.</p>
+          </div>
+          <div id="recent-insights" class="insights-list"></div>
+        </section>
+
+        <footer class="site-footer">
+          <p>Customer Churn Intelligence Studio • Production-ready AI platform</p>
+          <p>Built with FastAPI, XGBoost, SHAP, and interactive analytics.</p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

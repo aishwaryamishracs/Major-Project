@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Future Prediction • Churn Studio</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  </head>
+  <body data-page="future">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h2>Churn Studio</h2>
+        <p class="muted">Shopkeeper AI Advisor</p>
+        <nav>
+          <a href="/dashboard">Dashboard</a>
+          <a href="/prediction">Prediction</a>
+          <a href="/future">Future Prediction</a>
+          <a href="/comparison">Algorithm Comparison</a>
+        </nav>
+        <div class="api-status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="api-status-text">Checking API...</span>
+        </div>
+        <button id="logout-btn" class="ghost-btn" type="button">Logout</button>
+      </aside>
+
+      <main class="main">
+        <header class="hero">
+          <h1>Future (4‑Month) Forecasting</h1>
+          <p>Upload cohort and see expected churn customers for the next 4 months.</p>
+        </header>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Cohort Upload</h2>
+            <p>CSV upload → rolling churn forecast + downloadable scored report.</p>
+          </div>
+          <label class="input-label" for="future-file">Upload CSV</label>
+          <input type="file" id="future-file" accept=".csv" />
+          <div class="hero-actions">
+            <button id="future-btn" class="primary-btn" type="button">Generate Forecast</button>
+            <button id="future-report-btn" class="ghost-btn" type="button">Download Scored Report</button>
+          </div>
+          <div id="future-result" class="result"></div>
+          <div id="chart-future" class="chart"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/site.js"></script>
+  </body>
+</html>
+

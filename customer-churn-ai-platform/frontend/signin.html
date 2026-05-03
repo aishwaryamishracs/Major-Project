@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in • Churn Studio</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body data-page="signin">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h2>Churn Studio</h2>
+        <p class="muted">AI-powered retention intelligence</p>
+        <nav>
+          <a href="/">Sign in</a>
+        </nav>
+        <div class="api-status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="api-status-text">Checking API...</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="hero">
+          <h1>Welcome back</h1>
+          <p>Sign in to access your shopkeeper decision dashboard.</p>
+        </header>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Sign in</h2>
+            <p>Demo credentials: <strong>admin / admin</strong></p>
+          </div>
+
+          <form id="signin-form" class="signin-form">
+            <div class="field">
+              <label class="input-label" for="username">Username</label>
+              <input id="username" type="text" value="admin" required />
+            </div>
+            <div class="field">
+              <label class="input-label" for="password">Password</label>
+              <input id="password" type="password" value="admin" required />
+            </div>
+            <button id="signin-btn" class="primary-btn" type="submit">Sign in</button>
+            <div id="signin-msg" class="result"></div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/site.js"></script>
+  </body>
+</html>
+

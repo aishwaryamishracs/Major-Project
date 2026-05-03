@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard • Churn Studio</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  </head>
+  <body data-page="dashboard">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h2>Churn Studio</h2>
+        <p class="muted">Shopkeeper AI Advisor</p>
+        <nav>
+          <a href="/dashboard">Dashboard</a>
+          <a href="/prediction">Prediction</a>
+          <a href="/future">Future Prediction</a>
+          <a href="/comparison">Algorithm Comparison</a>
+        </nav>
+        <div class="api-status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="api-status-text">Checking API...</span>
+        </div>
+        <button id="logout-btn" class="ghost-btn" type="button">Logout</button>
+      </aside>
+
+      <main class="main">
+        <header class="hero">
+          <h1>Decision Dashboard</h1>
+          <p>KPIs + churn distribution + benchmark overview.</p>
+        </header>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <h3>Total customers</h3>
+            <p id="kpi-total">-</p>
+          </div>
+          <div class="stat-card">
+            <h3>Churn rate</h3>
+            <p id="kpi-churn-rate">-</p>
+          </div>
+          <div class="stat-card">
+            <h3>Predicted churn (next 4 months)</h3>
+            <p id="kpi-4m">-</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="dashboard-grid">
+            <div id="chart-churn" class="chart"></div>
+            <div id="chart-contract" class="chart"></div>
+            <div id="chart-benchmark" class="chart"></div>
+            <div class="chart" style="display:flex;align-items:center;justify-content:center;color:#64748b;">
+              Upload cohort in Future Prediction for 4‑month forecast KPI.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/site.js"></script>
+  </body>
+</html>
+
